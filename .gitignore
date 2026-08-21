@@ -8,6 +8,12 @@ __pycache__/
 .env
 novu/.env
 
+# OASIS external repository
+infra/oasis/
+
+# Personal files
+plain
+
 # IDE
 .vscode/
 .idea/
@@ -19,7 +25,7 @@ Thumbs.db
 # Logs
 *.log
 
-# Local data
+# Local databases
 *.db
 *.sqlite
 *.sqlite3
