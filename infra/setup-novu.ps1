@@ -1,0 +1,12 @@
+$ErrorActionPreference = "Stop"
+
+Write-Host "Novu official self-hosting uses Docker Compose."
+Write-Host "The current official docs recommend the setup script."
+Write-Host ""
+Write-Host "Recommended command in Git Bash:"
+Write-Host "  curl -fsSL https://raw.githubusercontent.com/novuhq/novu/next/docker/community/setup.sh | bash"
+Write-Host ""
+Write-Host "Then open:"
+Write-Host "  http://localhost:4000"
+Write-Host ""
+Write-Host "After Novu starts, create a workflow and API key, then put them in .env."

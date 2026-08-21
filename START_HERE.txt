@@ -1,0 +1,16 @@
+GAMIFICATION + NOTIFICATION DEMO
+
+1. Install Python 3.11+, Git, and Docker Desktop.
+2. Copy .env.example to .env.
+3. Run:
+   .\run-demo.ps1
+4. Open:
+   http://localhost:8000
+
+This first runs in local demo mode.
+
+Then:
+- infra\setup-oasis.ps1
+- infra\setup-novu.ps1
+
+See README.md for the OASIS + Novu integration steps.

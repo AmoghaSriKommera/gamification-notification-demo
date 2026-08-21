@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gamification + Notifications Demo</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/@novu/js@3.0.1/dist/index.css"
+  />
+  <link rel="stylesheet" href="/frontend/style.css" />
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="notification-area">
+      <div id="novu-inbox"></div>
+    </div>
+    <h1>🎮 Gamification + 🔔 Notifications</h1>
+    <p>FastAPI → OASIS → Novu proof-of-concept</p>
+    <div class="grid">
+
+      <div class="card">
+        ⭐ XP
+        <div class="value" id="xp">0</div>
+      </div>
+
+      <div class="card">
+        📚 Lessons
+        <div class="value" id="lessons">0</div>
+      </div>
+
+      <div class="card">
+        🧠 Quizzes
+        <div class="value" id="quizzes">0</div>
+      </div>
+
+      <div class="card">
+        🏆 Badges
+        <div class="value" id="badgeCount">0</div>
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <button onclick="sendEvent('LESSON_COMPLETED', 'Python Lesson 1')">
+        Complete Lesson
+      </button>
+
+      <button onclick="sendEvent('QUIZ_COMPLETED', 'Python Basics Quiz')">
+        Complete Quiz
+      </button>
+
+      <button onclick="sendEvent('ASSIGNMENT_SUBMITTED', 'Machine Learning Assignment')">
+        Submit Assignment
+      </button>
+
+      <button onclick="sendEvent('BADGE_EARNED', 'Python Pro Badge')">
+        Earn Badge
+      </button>
+
+      <button onclick="sendEvent('COURSE_COMPLETED', 'Python Fundamentals')">
+        Complete Course
+      </button>
+
+      <button onclick="sendEvent('STREAK_ACHIEVED', '7-Day Learning Streak')">
+        Achieve Streak
+      </button>
+
+      <button class="secondary" onclick="resetDemo()">
+        Reset
+      </button>
+
+    </div>
+
+    <div id="status" class="status">
+      Ready.
+    </div>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>🏆 Badges</h2>
+
+    <div id="badges">
+      No badges yet.
+    </div>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>📜 Recent Events</h2>
+
+    <div id="events">
+      No events yet.
+    </div>
+
+  </div>
+
+</div>
+
+<script src="/frontend/script.js"></script>
+
+</body>
+</html>
