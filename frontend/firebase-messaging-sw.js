@@ -11,45 +11,16 @@ importScripts(
 );
 
 
-// ============================================================
-// FIREBASE CONFIG
-// ============================================================
-//
-// IMPORTANT:
-// This file is executed directly by the browser as a
-// Service Worker.
-//
-// Therefore it cannot read your Python .env file.
-//
-// Firebase Web configuration values are public client-side
-// configuration and are okay here.
-//
-// ============================================================
 
 const firebaseConfig = {
-
-  apiKey:
-    "YOUR_FIREBASE_API_KEY",
-
-  authDomain:
-    "YOUR_PROJECT.firebaseapp.com",
-
-  projectId:
-    "YOUR_PROJECT_ID",
-
-  storageBucket:
-    "YOUR_STORAGE_BUCKET",
-
-  messagingSenderId:
-    "YOUR_MESSAGING_SENDER_ID",
-
-  appId:
-    "YOUR_FIREBASE_APP_ID",
-
-  measurementId:
-    "YOUR_MEASUREMENT_ID"
-
-};
+  apiKey: "AIzaSyBIWo5THt1IAY4iS36FNZFbnYWD1Z9vFtU",
+  authDomain: "ai-launchpad-demo.firebaseapp.com",
+  projectId: "ai-launchpad-demo",
+  storageBucket: "ai-launchpad-demo.firebasestorage.app",
+  messagingSenderId: "1025929490010",
+  appId: "1:1025929490010:web:cd184ddd891e32171d7263",
+  measurementId: "G-VXNS92HKD2"
+}
 
 
 // ============================================================

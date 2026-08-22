@@ -3,35 +3,25 @@
 // ============================================================
 
 async function refresh() {
-
   try {
+    const response = await fetch("/api/state");
 
-    const response =
-      await fetch("/api/state");
-
-    const state =
-      await response.json();
-
+    const state = await response.json();
 
     document.getElementById("xp").textContent =
       state.xp;
 
-
     document.getElementById("lessons").textContent =
       state.completed_lessons;
-
 
     document.getElementById("quizzes").textContent =
       state.completed_quizzes;
 
-
     document.getElementById("badgeCount").textContent =
       state.badges.length;
 
-
     document.getElementById("badges").innerHTML =
       state.badges.length
-
         ? state.badges
             .map(
               (badge) =>
@@ -40,13 +30,10 @@ async function refresh() {
                 </span>`
             )
             .join("")
-
         : "No badges yet.";
-
 
     document.getElementById("events").innerHTML =
       state.events.length
-
         ? [...state.events]
             .reverse()
             .slice(0, 10)
@@ -59,17 +46,12 @@ async function refresh() {
                 </div>`
             )
             .join("")
-
         : "No events yet.";
-
-
   } catch (error) {
-
     console.error(
       "Failed to refresh state:",
       error
     );
-
   }
 }
 
@@ -82,15 +64,12 @@ async function sendEvent(
   event_type,
   item_name
 ) {
-
   document.getElementById(
     "status"
   ).textContent =
     "Sending event...";
 
-
   try {
-
     const response =
       await fetch(
         "/api/events",
@@ -103,7 +82,6 @@ async function sendEvent(
           },
 
           body: JSON.stringify({
-
             user_id:
               "student-1",
 
@@ -115,25 +93,19 @@ async function sendEvent(
 
             item_name:
               item_name
-
           })
         }
       );
 
-
     const data =
       await response.json();
 
-
     if (!response.ok) {
-
       throw new Error(
         data.detail ||
         "Failed to send event"
       );
-
     }
-
 
     document.getElementById(
       "status"
@@ -146,9 +118,7 @@ Badges: ${data.badges.join(", ") || "none"}
 
 ${data.messages.join("\n")}`;
 
-
     await refresh();
-
 
   } catch (error) {
 
@@ -157,13 +127,11 @@ ${data.messages.join("\n")}`;
       error
     );
 
-
     document.getElementById(
       "status"
     ).textContent =
 
       `Error: ${error.message}`;
-
   }
 }
 
@@ -173,7 +141,6 @@ ${data.messages.join("\n")}`;
 // ============================================================
 
 async function resetDemo() {
-
   try {
 
     await fetch(
@@ -183,15 +150,12 @@ async function resetDemo() {
       }
     );
 
-
     document.getElementById(
       "status"
     ).textContent =
       "Demo reset.";
 
-
     await refresh();
-
 
   } catch (error) {
 
@@ -199,7 +163,6 @@ async function resetDemo() {
       "Reset failed:",
       error
     );
-
   }
 }
 
@@ -211,10 +174,8 @@ async function resetDemo() {
 import(
   "https://esm.sh/@novu/js@3.0.1/ui?bundle"
 )
-
   .then(
     ({ NovuUI }) => {
-
 
       const novu =
         new NovuUI({
@@ -222,7 +183,7 @@ import(
           options: {
 
             applicationIdentifier:
-              "aalfFkgKcAb5",
+              "5R0qBzqwRDzv",
 
             subscriberId:
               "student-1",
@@ -237,12 +198,10 @@ import(
 
         });
 
-
       const mountElement =
         document.getElementById(
           "novu-inbox"
         );
-
 
       if (mountElement) {
 
@@ -263,7 +222,6 @@ import(
 
     }
   )
-
   .catch(
     (error) => {
 
@@ -305,7 +263,6 @@ async function setupPushNotifications() {
         "/api/firebase-config"
       );
 
-
     if (!configResponse.ok) {
 
       throw new Error(
@@ -314,10 +271,8 @@ async function setupPushNotifications() {
 
     }
 
-
     const firebaseConfig =
       await configResponse.json();
-
 
     console.log(
       "✅ Firebase configuration loaded"
@@ -346,7 +301,6 @@ async function setupPushNotifications() {
 
     ];
 
-
     for (
       const field
       of requiredFirebaseFields
@@ -364,7 +318,6 @@ async function setupPushNotifications() {
 
     }
 
-
     console.log(
       "✅ Firebase configuration validated"
     );
@@ -378,7 +331,6 @@ async function setupPushNotifications() {
       await import(
         "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"
       );
-
 
     const firebaseMessaging =
       await import(
@@ -395,12 +347,10 @@ async function setupPushNotifications() {
         firebaseConfig
       );
 
-
     const messaging =
       firebaseMessaging.getMessaging(
         app
       );
-
 
     console.log(
       "✅ Firebase initialized"
@@ -422,7 +372,6 @@ async function setupPushNotifications() {
 
       );
 
-
     console.log(
       "✅ Firebase service worker registered:",
       serviceWorkerRegistration
@@ -435,7 +384,6 @@ async function setupPushNotifications() {
 
     const activeServiceWorker =
       await navigator.serviceWorker.ready;
-
 
     console.log(
       "✅ Active service worker:",
@@ -450,12 +398,10 @@ async function setupPushNotifications() {
     const permission =
       await Notification.requestPermission();
 
-
     console.log(
       "Notification permission:",
       permission
     );
-
 
     if (
       permission !==
@@ -470,7 +416,6 @@ async function setupPushNotifications() {
 
     }
 
-
     console.log(
       "✅ Notification permission granted"
     );
@@ -483,7 +428,6 @@ async function setupPushNotifications() {
     const vapidKey =
       firebaseConfig.vapidKey;
 
-
     if (!vapidKey) {
 
       throw new Error(
@@ -491,7 +435,6 @@ async function setupPushNotifications() {
       );
 
     }
-
 
     console.log(
       "✅ VAPID key loaded"
@@ -519,7 +462,6 @@ async function setupPushNotifications() {
 
       );
 
-
     if (!token) {
 
       console.error(
@@ -530,21 +472,17 @@ async function setupPushNotifications() {
 
     }
 
-
     console.log(
       "================================"
     );
-
 
     console.log(
       "🔥 FCM TOKEN:"
     );
 
-
     console.log(
       token
     );
-
 
     console.log(
       "================================"
@@ -586,20 +524,16 @@ async function setupPushNotifications() {
 
       );
 
-
     const result =
       await response.json();
-
 
     console.log(
       "📡 Novu token registration:"
     );
 
-
     console.log(
       result
     );
-
 
     if (
       result.success
@@ -636,11 +570,14 @@ async function setupPushNotifications() {
           "🔥 FOREGROUND PUSH RECEIVED:"
         );
 
-
         console.log(
           payload
         );
 
+
+        // ====================================================
+        // EXTRACT TITLE
+        // ====================================================
 
         const title =
 
@@ -650,6 +587,10 @@ async function setupPushNotifications() {
 
           "Gamification Update";
 
+
+        // ====================================================
+        // EXTRACT BODY
+        // ====================================================
 
         const body =
 
@@ -667,6 +608,10 @@ async function setupPushNotifications() {
         );
 
 
+        // ====================================================
+        // CHECK PERMISSION
+        // ====================================================
+
         if (
           Notification.permission !==
           "granted"
@@ -681,6 +626,22 @@ async function setupPushNotifications() {
         }
 
 
+        // ====================================================
+        // DISPLAY BROWSER NOTIFICATION
+        // ====================================================
+        //
+        // IMPORTANT:
+        // We intentionally do NOT specify:
+        //
+        // icon
+        // badge
+        // tag
+        //
+        // This removes the missing favicon from
+        // the notification flow while debugging.
+        //
+        // ====================================================
+
         try {
 
           const registration =
@@ -694,19 +655,7 @@ async function setupPushNotifications() {
             {
 
               body:
-                body,
-
-              icon:
-                "/frontend/favicon.ico",
-
-              badge:
-                "/frontend/favicon.ico",
-
-              tag:
-                "gamification-notification",
-
-              renotify:
-                true
+                body
 
             }
 
